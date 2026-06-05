@@ -1,0 +1,62 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "default_agent": "manager",
+  "instructions": ["AGENTS.md", "WORKFLOW_STATE.md"],
+  "agent": {
+    "manager": {
+      "description": "プロジェクトマネージャ。要件管理・計画立案・タスク委譲・進捗管理・能動的課題発見・自動評価を担当",
+      "mode": "primary",
+      "temperature": 0.2
+    },
+    "developer": {
+      "description": "設計・プログラミングを担当。Godot 3.6 GDScriptで要件に基づき実装",
+      "mode": "subagent",
+      "temperature": 0.1
+    },
+    "reviewer": {
+      "description": "コードレビューを担当。実装が要件を満たすか厳格に検証（読み取り専用）",
+      "mode": "subagent",
+      "temperature": 0.1
+    },
+    "debugger": {
+      "description": "テストを担当。自動テスト・構文チェック・レグレッションテストで品質保証（読み取り専用）",
+      "mode": "subagent",
+      "temperature": 0.1
+    },
+    "gamedesigner": {
+      "description": "🏆 世界一のプロゲーマー。フレームデータ分析・コンボ研究・Tier評価・対戦AI・なめらか動作調整",
+      "mode": "subagent",
+      "temperature": 0.4
+    },
+    "soundcreator": {
+      "description": "BGM・効果音の制作・選定。格闘ゲーム向けサウンドデザイン・BGM動的変化を担当",
+      "mode": "subagent",
+      "temperature": 0.7
+    },
+    "graphicdesigner": {
+      "description": "🎨 棒人間を愛するグラフィックデザイナー。なめらかアニメーション・視認性・SF6演出・個性表現",
+      "mode": "subagent",
+      "temperature": 0.3
+    }
+  },
+  "permission": {
+    "edit": "allow",
+    "bash": "allow",
+    "read": "allow",
+    "glob": "allow",
+    "grep": "allow",
+    "list": "allow",
+    "write": "allow",
+    "task": "allow",
+    "webfetch": "allow",
+    "websearch": "allow",
+    "todowrite": "allow",
+    "question": "allow",
+    "external_directory": "allow",
+    "repo_clone": "allow",
+    "repo_overview": "allow",
+    "lsp": "allow",
+    "doom_loop": "allow",
+    "skill": "allow"
+  }
+}

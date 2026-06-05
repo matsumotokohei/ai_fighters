@@ -1,0 +1,83 @@
+; StickFighter6 - Street Fighter 6 style fighting game with stickmen
+; Engine: Godot 3.6
+
+[application]
+config/name="StickFighter6"
+config/description="A Street Fighter 6 inspired fighting game with 20 unique stick figure characters"
+config/icon=""
+run/main_scene="res://scenes/MainMenu.tscn"
+boot_splash/image=""
+boot_splash/show_image=false
+
+[display]
+window/size/width=800
+window/size/height=600
+window/size/test_width=800
+window/size/test_height=600
+window/size/resizable=true
+window/size/borderless=false
+window/size/fullscreen=false
+window/stretch/mode="viewport"
+window/stretch/aspect="keep"
+
+[rendering]
+quality/driver/driver_name="GLES3"
+quality/2d/gles2_use_nvidia_rect_flicker=true
+
+[input]
+
+; Debug Keys
+debug_toggle={ "deadzone": 0.3, "events": [ { "type": "KEY", "scancode": 16777244 } ] }
+debug_overlay={ "deadzone": 0.3, "events": [ { "type": "KEY", "scancode": 16777245 } ] }
+debug_heal={ "deadzone": 0.3, "events": [ { "type": "KEY", "scancode": 16777246 } ] }
+debug_info={ "deadzone": 0.3, "events": [ { "type": "KEY", "scancode": 16777247 } ] }
+debug_screenshot={ "deadzone": 0.3, "events": [ { "type": "KEY", "scancode": 16777248 } ] }
+debug_autotest={ "deadzone": 0.3, "events": [ { "type": "KEY", "scancode": 16777249 } ] }
+debug_framerec={ "deadzone": 0.3, "events": [ { "type": "KEY", "scancode": 16777250 } ] }
+debug_borderless={ "deadzone": 0.3, "events": [ { "type": "KEY", "scancode": 16777251 } ] }
+debug_training={ "deadzone": 0.3, "events": [ { "type": "KEY", "scancode": 16777254 } ] }
+training_reset={ "deadzone": 0.3, "events": [ { "type": "KEY", "scancode": 16777252 } ] }
+training_guard={ "deadzone": 0.3, "events": [ { "type": "KEY", "scancode": 16777253 } ] }
+; Player 1 Controls (Keyboard WASD + U/I/O/J/K/L + Xbox Controller)
+p1_left={ "deadzone": 0.3, "events": [ { "type": "KEY", "scancode": 65 }, { "type": "JOY_BUTTON", "button": 14 }, { "type": "JOY_AXIS", "axis": 0, "axis_value": -0.5 } ] }
+p1_right={ "deadzone": 0.3, "events": [ { "type": "KEY", "scancode": 68 }, { "type": "JOY_BUTTON", "button": 15 }, { "type": "JOY_AXIS", "axis": 0, "axis_value": 0.5 } ] }
+p1_up={ "deadzone": 0.3, "events": [ { "type": "KEY", "scancode": 87 }, { "type": "JOY_BUTTON", "button": 12 }, { "type": "JOY_AXIS", "axis": 1, "axis_value": -0.5 } ] }
+p1_down={ "deadzone": 0.3, "events": [ { "type": "KEY", "scancode": 83 }, { "type": "JOY_BUTTON", "button": 13 }, { "type": "JOY_AXIS", "axis": 1, "axis_value": 0.5 } ] }
+; LP=X / MP=Y / HP=RB / LK=A / MK=B / HK=RT
+p1_lp={ "deadzone": 0.3, "events": [ { "type": "KEY", "scancode": 85 }, { "type": "JOY_BUTTON", "button": 2 } ] }
+p1_mp={ "deadzone": 0.3, "events": [ { "type": "KEY", "scancode": 73 }, { "type": "JOY_BUTTON", "button": 3 } ] }
+p1_hp={ "deadzone": 0.3, "events": [ { "type": "KEY", "scancode": 79 }, { "type": "JOY_BUTTON", "button": 5 } ] }
+p1_lk={ "deadzone": 0.3, "events": [ { "type": "KEY", "scancode": 74 }, { "type": "JOY_BUTTON", "button": 0 } ] }
+p1_mk={ "deadzone": 0.3, "events": [ { "type": "KEY", "scancode": 75 }, { "type": "JOY_BUTTON", "button": 1 } ] }
+p1_hk={ "deadzone": 0.3, "events": [ { "type": "KEY", "scancode": 76 }, { "type": "JOY_BUTTON", "button": 7 } ] }
+p1_start={ "deadzone": 0.3, "events": [ { "type": "KEY", "scancode": 49 }, { "type": "JOY_BUTTON", "button": 9 } ] }
+
+; Player 2 Controls (Arrow keys + Z/X/C/V/B/N + Xbox Controller 2nd)
+p2_left={ "deadzone": 0.3, "events": [ { "type": "KEY", "scancode": 16777231 }, { "type": "JOY_BUTTON", "button": 14, "device": 1 }, { "type": "JOY_AXIS", "axis": 0, "axis_value": -0.5, "device": 1 } ] }
+p2_right={ "deadzone": 0.3, "events": [ { "type": "KEY", "scancode": 16777233 }, { "type": "JOY_BUTTON", "button": 15, "device": 1 }, { "type": "JOY_AXIS", "axis": 0, "axis_value": 0.5, "device": 1 } ] }
+p2_up={ "deadzone": 0.3, "events": [ { "type": "KEY", "scancode": 16777232 }, { "type": "JOY_BUTTON", "button": 12, "device": 1 }, { "type": "JOY_AXIS", "axis": 1, "axis_value": -0.5, "device": 1 } ] }
+p2_down={ "deadzone": 0.3, "events": [ { "type": "KEY", "scancode": 16777234 }, { "type": "JOY_BUTTON", "button": 13, "device": 1 }, { "type": "JOY_AXIS", "axis": 1, "axis_value": 0.5, "device": 1 } ] }
+; 2nd controller: LP=X / MP=Y / HP=RB / LK=A / MK=B / HK=RT
+p2_lp={ "deadzone": 0.3, "events": [ { "type": "KEY", "scancode": 90 }, { "type": "JOY_BUTTON", "button": 2, "device": 1 } ] }
+p2_mp={ "deadzone": 0.3, "events": [ { "type": "KEY", "scancode": 88 }, { "type": "JOY_BUTTON", "button": 3, "device": 1 } ] }
+p2_hp={ "deadzone": 0.3, "events": [ { "type": "KEY", "scancode": 67 }, { "type": "JOY_BUTTON", "button": 5, "device": 1 } ] }
+p2_lk={ "deadzone": 0.3, "events": [ { "type": "KEY", "scancode": 86 }, { "type": "JOY_BUTTON", "button": 0, "device": 1 } ] }
+p2_mk={ "deadzone": 0.3, "events": [ { "type": "KEY", "scancode": 66 }, { "type": "JOY_BUTTON", "button": 1, "device": 1 } ] }
+p2_hk={ "deadzone": 0.3, "events": [ { "type": "KEY", "scancode": 78 }, { "type": "JOY_BUTTON", "button": 7, "device": 1 } ] }
+p2_start={ "deadzone": 0.3, "events": [ { "type": "KEY", "scancode": 50 }, { "type": "JOY_BUTTON", "button": 9, "device": 1 } ] }
+
+; Debug: F10 = ログ出力 / F11 = トレーニング
+debug_log={ "deadzone": 0.3, "events": [ { "type": "KEY", "scancode": 16777253 } ] }
+; Menu Controls (Keyboard + Controller)
+menu_accept={ "deadzone": 0.3, "events": [ { "type": "KEY", "scancode": 16777221 }, { "type": "KEY", "scancode": 32 }, { "type": "JOY_BUTTON", "button": 9 }, { "type": "JOY_BUTTON", "button": 0 } ] }
+menu_back={ "deadzone": 0.3, "events": [ { "type": "KEY", "scancode": 16777217 }, { "type": "JOY_BUTTON", "button": 8 } ] }
+menu_left={ "deadzone": 0.3, "events": [ { "type": "KEY", "scancode": 16777231 }, { "type": "JOY_BUTTON", "button": 14 }, { "type": "JOY_AXIS", "axis": 0, "axis_value": -0.5 } ] }
+menu_right={ "deadzone": 0.3, "events": [ { "type": "KEY", "scancode": 16777233 }, { "type": "JOY_BUTTON", "button": 15 }, { "type": "JOY_AXIS", "axis": 0, "axis_value": 0.5 } ] }
+menu_up={ "deadzone": 0.3, "events": [ { "type": "KEY", "scancode": 16777232 }, { "type": "JOY_BUTTON", "button": 12 }, { "type": "JOY_AXIS", "axis": 1, "axis_value": -0.5 } ] }
+menu_down={ "deadzone": 0.3, "events": [ { "type": "KEY", "scancode": 16777234 }, { "type": "JOY_BUTTON", "button": 13 }, { "type": "JOY_AXIS", "axis": 1, "axis_value": 0.5 } ] }
+
+[autoload]
+Global="*res://scripts/Global.gd"
+CharacterData="*res://scripts/CharacterData.gd"
+SceneManager="*res://scripts/SceneManager.gd"
+SoundManager="*res://scripts/SoundManager.gd"

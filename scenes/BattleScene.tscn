@@ -1,0 +1,280 @@
+[gd_scene load_steps=9 format=2]
+
+[ext_resource path="res://scripts/BattleManager.gd" type="Script" id=1]
+[ext_resource path="res://scripts/HealthBar.gd" type="Script" id=2]
+[ext_resource path="res://scripts/RoundDisplay.gd" type="Script" id=3]
+[ext_resource path="res://scripts/SuperMeter.gd" type="Script" id=4]
+[ext_resource path="res://scripts/DriveMeter.gd" type="Script" id=5]
+[ext_resource path="res://scripts/DebugOverlay.gd" type="Script" id=6]
+[ext_resource path="res://scripts/BattleBackground.gd" type="Script" id=7]
+
+[sub_resource type="RectangleShape2D" id=8]
+extents = Vector2(960, 10)
+
+[sub_resource type="RectangleShape2D" id=9]
+extents = Vector2(10, 600)
+
+[sub_resource type="RectangleShape2D" id=10]
+extents = Vector2(10, 600)
+
+[node name="BattleScene" type="Node2D"]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+current = true
+zoom = Vector2(0.8, 0.8)
+position = Vector2(0, -65)
+
+[node name="Background" type="Node2D" parent="."]
+script = ExtResource(7)
+
+[node name="FloorCollision" type="StaticBody2D" parent="."]
+position = Vector2(0, 100)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FloorCollision"]
+shape = SubResource(8)
+
+[node name="LeftWall" type="StaticBody2D" parent="."]
+position = Vector2(-960, -540)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftWall"]
+shape = SubResource(9)
+
+[node name="RightWall" type="StaticBody2D" parent="."]
+position = Vector2(960, -540)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightWall"]
+shape = SubResource(10)
+
+[node name="BattleManager" type="Node" parent="."]
+script = ExtResource(1)
+
+
+[node name="UI" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="P1HealthBar" type="ColorRect" parent="UI"]
+anchor_left = 0.02
+anchor_right = 0.4
+anchor_top = 0.02
+anchor_bottom = 0.06
+color = Color(0.1, 0.1, 0.1, 0.8)
+script = ExtResource(2)
+
+[node name="BarFill" type="ColorRect" parent="UI/P1HealthBar"]
+anchor_left = 0.02
+anchor_right = 0.98
+anchor_top = 0.1
+anchor_bottom = 0.9
+color = Color(0.2, 0.8, 0.2, 1)
+
+[node name="BarDamage" type="ColorRect" parent="UI/P1HealthBar"]
+anchor_left = 0.02
+anchor_right = 0.98
+anchor_top = 0.1
+anchor_bottom = 0.9
+color = Color(0.8, 0.2, 0.2, 0.5)
+
+[node name="BarBG" type="ColorRect" parent="UI/P1HealthBar"]
+anchor_left = 0
+anchor_right = 1
+anchor_top = 0
+anchor_bottom = 1
+color = Color(0.05, 0.05, 0.05, 1)
+
+[node name="Label" type="Label" parent="UI/P1HealthBar"]
+anchor_left = 0.02
+anchor_top = -0.5
+text = "P1"
+custom_colors/font_color = Color(1, 1, 1, 1)
+
+[node name="P2HealthBar" type="ColorRect" parent="UI"]
+anchor_left = 0.6
+anchor_right = 0.98
+anchor_top = 0.02
+anchor_bottom = 0.06
+color = Color(0.1, 0.1, 0.1, 0.8)
+script = ExtResource(2)
+player_index = 1
+
+[node name="BarFill" type="ColorRect" parent="UI/P2HealthBar"]
+anchor_left = 0.02
+anchor_right = 0.98
+anchor_top = 0.1
+anchor_bottom = 0.9
+color = Color(0.2, 0.2, 0.8, 1)
+
+[node name="BarDamage" type="ColorRect" parent="UI/P2HealthBar"]
+anchor_left = 0.02
+anchor_right = 0.98
+anchor_top = 0.1
+anchor_bottom = 0.9
+color = Color(0.8, 0.2, 0.2, 0.5)
+
+[node name="BarBG" type="ColorRect" parent="UI/P2HealthBar"]
+anchor_left = 0
+anchor_right = 1
+anchor_top = 0
+anchor_bottom = 1
+color = Color(0.05, 0.05, 0.05, 1)
+
+[node name="Label" type="Label" parent="UI/P2HealthBar"]
+anchor_right = 0.98
+anchor_top = -0.5
+text = "P2"
+align = 2
+custom_colors/font_color = Color(1, 1, 1, 1)
+
+[node name="RoundDisplay" type="Control" parent="UI"]
+anchor_left = 0.3
+anchor_right = 0.7
+anchor_top = 0.1
+anchor_bottom = 0.2
+script = ExtResource(3)
+
+[node name="RoundLabel" type="Label" parent="UI/RoundDisplay"]
+anchor_left = 0
+anchor_right = 1
+anchor_top = 0
+anchor_bottom = 0.5
+text = "ROUND 1"
+align = 1
+valign = 1
+custom_colors/font_color = Color(1, 1, 1, 1)
+
+[node name="TimerLabel" type="Label" parent="UI/RoundDisplay"]
+anchor_left = 0
+anchor_right = 1
+anchor_top = 0.5
+anchor_bottom = 1
+text = "99"
+align = 1
+valign = 1
+custom_colors/font_color = Color(1, 1, 0, 1)
+
+[node name="P1Wins" type="Label" parent="UI/RoundDisplay"]
+anchor_left = 0
+anchor_right = 0.3
+anchor_top = 0.5
+anchor_bottom = 1
+text = ""
+align = 0
+custom_colors/font_color = Color(1, 1, 1, 1)
+
+[node name="P2Wins" type="Label" parent="UI/RoundDisplay"]
+anchor_left = 0.7
+anchor_right = 1
+anchor_top = 0.5
+anchor_bottom = 1
+text = ""
+align = 2
+custom_colors/font_color = Color(1, 1, 1, 1)
+
+[node name="P1SuperMeter" type="Control" parent="UI"]
+anchor_left = 0.02
+anchor_right = 0.4
+anchor_top = 0.065
+anchor_bottom = 0.09
+script = ExtResource(4)
+
+[node name="MeterBG" type="ColorRect" parent="UI/P1SuperMeter"]
+anchor_left = 0
+anchor_right = 1
+anchor_top = 0
+anchor_bottom = 1
+color = Color(0.05, 0.05, 0.05, 1)
+
+[node name="MeterFill" type="ColorRect" parent="UI/P1SuperMeter"]
+anchor_left = 0.02
+anchor_right = 0.98
+anchor_top = 0.1
+anchor_bottom = 0.9
+color = Color(0.2, 0.5, 0.8, 1)
+
+[node name="LevelLabel" type="Label" parent="UI/P1SuperMeter"]
+anchor_left = 0
+anchor_right = 1
+anchor_top = -0.5
+text = "Lv.0"
+custom_colors/font_color = Color(1, 1, 1, 0.7)
+
+[node name="P2SuperMeter" type="Control" parent="UI"]
+anchor_left = 0.6
+anchor_right = 0.98
+anchor_top = 0.065
+anchor_bottom = 0.09
+script = ExtResource(4)
+
+[node name="MeterBG" type="ColorRect" parent="UI/P2SuperMeter"]
+anchor_left = 0
+anchor_right = 1
+anchor_top = 0
+anchor_bottom = 1
+color = Color(0.05, 0.05, 0.05, 1)
+
+[node name="MeterFill" type="ColorRect" parent="UI/P2SuperMeter"]
+anchor_left = 0.02
+anchor_right = 0.98
+anchor_top = 0.1
+anchor_bottom = 0.9
+color = Color(0.2, 0.5, 0.8, 1)
+
+[node name="LevelLabel" type="Label" parent="UI/P2SuperMeter"]
+anchor_left = 0
+anchor_right = 1
+anchor_top = -0.5
+text = "Lv.0"
+align = 2
+custom_colors/font_color = Color(1, 1, 1, 0.7)
+
+[node name="P1DriveMeter" type="Control" parent="UI"]
+anchor_left = 0.02
+anchor_right = 0.4
+anchor_top = 0.095
+anchor_bottom = 0.115
+script = ExtResource(5)
+
+[node name="Stocks" type="Node" parent="UI/P1DriveMeter"]
+
+[node name="P2DriveMeter" type="Control" parent="UI"]
+anchor_left = 0.6
+anchor_right = 0.98
+anchor_top = 0.095
+anchor_bottom = 0.115
+script = ExtResource(5)
+
+[node name="Stocks" type="Node" parent="UI/P2DriveMeter"]
+
+[node name="ComboLabelP1" type="Label" parent="UI"]
+anchor_left = 0.02
+anchor_right = 0.30
+anchor_top = 0.12
+anchor_bottom = 0.22
+text = ""
+align = 0
+custom_colors/font_color = Color(1, 1, 1, 1)
+custom_fonts/font = null
+
+[node name="ComboLabelP2" type="Label" parent="UI"]
+anchor_left = 0.70
+anchor_right = 0.98
+anchor_top = 0.12
+anchor_bottom = 0.22
+text = ""
+align = 2
+custom_colors/font_color = Color(1, 1, 1, 1)
+
+[node name="DebugOverlay" type="Control" parent="UI"]
+anchor_left = 0.7
+anchor_right = 1.0
+anchor_top = 0.3
+anchor_bottom = 0.8
+script = ExtResource(6)
+
+[node name="InfoLabel" type="Label" parent="UI/DebugOverlay"]
+anchor_left = 0
+anchor_right = 1
+anchor_top = 0
+anchor_bottom = 1
+text = "Debug Info"
+custom_colors/font_color = Color(0.0, 1.0, 0.0, 1)
+custom_constants/line_spacing = 0

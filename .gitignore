@@ -1,0 +1,48 @@
+# Godot 4+ specific ignores
+.godot/
+
+# Godot-specific ignores
+.import/
+export_presets.cfg
+
+# Imported translations (automatically generated from CSV files)
+*.translation
+
+# Mono-specific ignores
+.mono/
+data_*/
+mono_crash.*.json
+
+# デバッグフレーム出力（毎フレームPNG保存）
+debug_frames/
+
+# スクリーンショット
+screenshot_*.png
+screenshots/
+
+# クリーンアップログ
+cleanup.log
+
+# OS-specific
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Godot バイナリ（リポジトリに含めない）
+Godot_v*.exe
+Godot_v*.64
+Godot_v*.x86_64
+Godot_v*_console.cmd
+
+# 一時ファイル
+*.tmp
+*.temp
+*.log
+
+# ビルド出力
+build/
+dist/
+exports/
