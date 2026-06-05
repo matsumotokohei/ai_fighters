@@ -1,5 +1,5 @@
 ================================================================================
-  SMOOTH MOVEMENT & HITSTOP ANALYSIS — StickFighter6 T7
+  SMOOTH MOVEMENT & HITSTOP ANALYSIS — AI_Fighters T7
   プロゲーマー @gamedesigner による「なめらか動作調整」分析レポート
 ================================================================================
 

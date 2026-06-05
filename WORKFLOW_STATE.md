@@ -1,4 +1,4 @@
-# WORKFLOW STATE — StickFighter6 (Godot 3.6)
+# WORKFLOW STATE — AI_Fighters (Godot 3.6)
 
 ## 現在のタスク
 
@@ -34,7 +34,7 @@
 
 ### プロジェクト構成
 ```
-StickFighter/
+AI_Fighters/
 ├── project.godot
 ├── default_env.tres
 ├── scenes/
@@ -165,7 +165,7 @@ IDLE → WALK_FORWARD / WALK_BACKWARD / CROUCH / JUMP
 
 ### 作成済みファイル一覧
 ```
-StickFighter/
+AI_Fighters/
 ├── project.godot                    # プロジェクト設定、入力割り当て、オートロード
 ├── scripts/
 │   ├── Global.gd                    # ゲーム状態管理（オートロード）

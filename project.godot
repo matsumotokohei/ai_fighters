@@ -1,8 +1,8 @@
-; StickFighter6 - Street Fighter 6 style fighting game with stickmen
+; AI_Fighters - Street Fighter 6 style fighting game with stickmen
 ; Engine: Godot 3.6
 
 [application]
-config/name="StickFighter6"
+config/name="AI_Fighters"
 config/description="A Street Fighter 6 inspired fighting game with 20 unique stick figure characters"
 config/icon=""
 run/main_scene="res://scenes/MainMenu.tscn"
